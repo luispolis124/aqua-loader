@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Aqua Loader Logo" width="220" />
+</p>
+
 # Aqua Loader
 
 Lightweight, open-source modloader for Minecraft: Java Edition built in Java.
