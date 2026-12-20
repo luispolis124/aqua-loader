@@ -25,6 +25,21 @@ Early-stage prototype (`0.1.0-alpha`):
 - **Build tool:** Gradle
 - **Game:** A legitimate copy of Minecraft: Java Edition (never bundled or redistributed)
 
+## Mod Metadata (`aqua.mod.json`)
+
+Every mod built for **Aqua Loader** must include an `aqua.mod.json` file in the root of its JAR so the loader can discover and initialize it:
+
+```json
+{
+  "id": "examplemod",
+  "name": "Example Mod",
+  "version": "1.0.0",
+  "description": "A simple mod running on Aqua Loader.",
+  "authors": ["YourName"],
+  "entrypoint": "com.example.examplemod.ExampleMod"
+}
+```
+
 ## Repository Layout
 
 ```text
