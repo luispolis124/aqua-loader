@@ -1,0 +1,35 @@
+# Default to Unix line endings (LF) for text files
+* text eol=lf
+
+# Windows scripts & manifests
+*.bat text eol=crlf
+*.cmd text eol=crlf
+**/MANIFEST.MF text eol=crlf
+
+# Source code, build scripts & docs
+*.java text eol=lf
+*.gradle text eol=lf
+*.kts text eol=lf
+*.properties text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.patch text eol=lf
+gradlew text eol=lf
+
+# Binary assets & archives
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.jar binary
+*.zip binary
+*.gz binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.jks binary
