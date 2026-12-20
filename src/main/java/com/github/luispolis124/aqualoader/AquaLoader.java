@@ -1,6 +1,7 @@
 package com.github.luispolis124.aqualoader;
 
 import com.github.luispolis124.aqualoader.api.AquaMod;
+import com.github.luispolis124.aqualoader.bootstrap.GameLauncher;
 import com.github.luispolis124.aqualoader.metadata.ModMetadata;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -113,5 +114,6 @@ public final class AquaLoader {
         Path modsDir = Path.of("mods");
         LOGGER.info("Starting Aqua Loader prototype...");
         new AquaLoader(modsDir).loadMods();
+        GameLauncher.launch(args);
     }
 }
