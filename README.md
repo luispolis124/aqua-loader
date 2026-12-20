@@ -1,2 +1,34 @@
-# aqua-loader
+# Aqua Loader
+
 Lightweight, open-source modloader for Minecraft: Java Edition built in Java.
+
+## Overview
+
+**Aqua Loader** is a minimal modloading layer designed to discover, validate, and initialize mods without redistributing Mojang game files. Development and testing are focused on desktop (PC) workflows using Gradle.
+
+## Status
+
+Early-stage prototype (`0.1.0-alpha`):
+- Basic JAR discovery and metadata parsing (`aqua.mod.json`)
+- Isolated classloading and entrypoint initialization
+- Runtime hooking and bytecode transformation planned (e.g., ASM / Mixin)
+
+## Requirements
+
+- **Java:** JDK 21+
+- **Build tool:** Gradle
+- **Game:** A legitimate copy of Minecraft: Java Edition (never bundled or redistributed)
+
+## Repository Layout
+
+```text
+aqua-loader/
+├── assets/
+│   └── logo.png
+├── LICENSE
+└── README.md
+
+Contributing
+Contributions, issues, and feature requests are welcome. Please keep pull requests focused and avoid committing copyrighted game binaries or decompiled Minecraft source code.
+License
+This project is licensed under the GNU Lesser General Public License v2.1 (LGPL-2.1). See the LICENSE file for details.
