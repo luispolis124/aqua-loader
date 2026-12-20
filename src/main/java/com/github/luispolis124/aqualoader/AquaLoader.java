@@ -1,6 +1,7 @@
 package com.github.luispolis124.aqualoader;
 
 import com.github.luispolis124.aqualoader.api.AquaMod;
+import com.github.luispolis124.aqualoader.api.ModContainer;
 import com.github.luispolis124.aqualoader.bootstrap.GameLauncher;
 import com.github.luispolis124.aqualoader.metadata.ModMetadata;
 import com.google.gson.Gson;
@@ -17,7 +18,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.stream.Stream;
@@ -31,14 +34,19 @@ public final class AquaLoader {
     private static final Gson GSON = new GsonBuilder().create();
     private static final String METADATA_FILE = "aqua.mod.json";
 
+    private static volatile AquaLoader activeInstance;
+
     private final Path modsDir;
-    private final List<ModMetadata> loadedMods = new ArrayList<>();
+    private final List<ModContainer> loadedContainers = new ArrayList<>();
+    private final Set<String> loadedModIds = new HashSet<>();
 
     public AquaLoader(Path modsDir) {
         this.modsDir = modsDir;
     }
 
     public void loadMods() {
+        activeInstance = this;
+
         try {
             Files.createDirectories(modsDir);
         } catch (IOException e) {
@@ -68,6 +76,7 @@ public final class AquaLoader {
     }
 
     private void loadSingleMod(Path jarPath) {
+        URLClassLoader modClassLoader = null;
         try (JarFile jarFile = new JarFile(jarPath.toFile())) {
             JarEntry entry = jarFile.getJarEntry(METADATA_FILE);
             if (entry == null) {
@@ -86,28 +95,57 @@ public final class AquaLoader {
                 return;
             }
 
+            if (loadedModIds.contains(metadata.id())) {
+                LOGGER.error("Duplicate mod id '{}' in {} — skipping", metadata.id(), jarPath.getFileName());
+                return;
+            }
+
             URL[] urls = new URL[]{jarPath.toUri().toURL()};
-            URLClassLoader modClassLoader = new URLClassLoader(urls, AquaLoader.class.getClassLoader());
+            modClassLoader = new URLClassLoader(urls, AquaLoader.class.getClassLoader());
             Class<?> entrypointClass = Class.forName(metadata.entrypoint(), true, modClassLoader);
 
             if (!AquaMod.class.isAssignableFrom(entrypointClass)) {
                 LOGGER.error("Entrypoint {} in mod '{}' does not implement AquaMod",
                         metadata.entrypoint(), metadata.id());
+                closeQuietly(modClassLoader);
                 return;
             }
 
             AquaMod mod = (AquaMod) entrypointClass.getDeclaredConstructor().newInstance();
             mod.onInitialize();
-            loadedMods.add(metadata);
+
+            ModContainer container = new ModContainer(metadata, jarPath, modClassLoader, mod);
+            loadedContainers.add(container);
+            loadedModIds.add(metadata.id());
 
             LOGGER.info("Loaded mod '{}' ({}) v{}", metadata.name(), metadata.id(), metadata.version());
         } catch (Exception e) {
+            closeQuietly(modClassLoader);
             LOGGER.error("Failed to load mod from {}", jarPath.getFileName(), e);
         }
     }
 
+    private static void closeQuietly(URLClassLoader classLoader) {
+        if (classLoader != null) {
+            try {
+                classLoader.close();
+            } catch (IOException ignored) {
+            }
+        }
+    }
+
+    public List<ModContainer> getLoadedContainers() {
+        return Collections.unmodifiableList(loadedContainers);
+    }
+
     public List<ModMetadata> getLoadedMods() {
-        return Collections.unmodifiableList(loadedMods);
+        return loadedContainers.stream()
+                .map(ModContainer::metadata)
+                .toList();
+    }
+
+    public static AquaLoader getActiveInstance() {
+        return activeInstance;
     }
 
     public static void main(String[] args) {
