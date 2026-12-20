@@ -27,7 +27,7 @@ Early-stage prototype (`0.1.0-alpha`):
 
 ## Repository Layout
 
-```text
+
 aqua-loader/
 ├── assets/
 │   └── logo.png
