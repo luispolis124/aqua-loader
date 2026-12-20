@@ -14,8 +14,41 @@ gradle-app.setting
 # Cache of project
 .gradletasknamecache
 
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
 # Eclipse Gradle plugin generated files
 # Eclipse Core
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+.settings/
+
+# Java compiled files, archives & logs (avoid committing binaries/copyrighted files)
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.war
+*.ear
+*.zip
+*.log
+hs_err_pid*
+
+# Minecraft test/run environment (never commit game files or local mods)
+run/
+mods/
+logs/
+crash-reports/
+.minecraft/
+versions/
+libraries/
+assets/indexes/
+assets/objects/
+
+# OS generated files
+.DS_Store
+Thumbs.db
