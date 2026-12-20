@@ -34,10 +34,16 @@ aqua-loader/
 ├── LICENSE
 └── README.md
 
-Contributing
+## Contributing
+
 Contributions, issues, and feature requests are welcome. Please keep pull requests focused and avoid committing copyrighted game binaries or decompiled Minecraft source code.
-Disclaimer
-Aqua Loader is not an official Minecraft product. It is not approved by, affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with Mojang AB or Microsoft Corporation.
+
+## Disclaimer
+
+**Aqua Loader is not an official Minecraft product.** It is not approved by, affiliated with, associated with, authorized by, endorsed by, or in any way officially connected with **Mojang AB** or **Microsoft Corporation**.
+
 Minecraft is a trademark of Mojang AB / Microsoft Corporation. This repository does not contain or redistribute any copyrighted Minecraft game files, binaries, assets, or decompiled source code.
-License
-This project is licensed under the GNU Lesser General Public License v2.1 (LGPL-2.1). See the LICENSE file for details.
+
+## License
+
+This project is licensed under the **GNU Lesser General Public License v2.1 (LGPL-2.1)**. See the [LICENSE](LICENSE) file for details.
