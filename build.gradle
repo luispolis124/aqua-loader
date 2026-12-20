@@ -1,0 +1,76 @@
+plugins {
+    id 'java-library'
+    id 'eclipse'
+    id 'idea'
+}
+
+group = property('maven_group')
+version = property('loader_version')
+description = 'A clean-room, open-source modloader for Minecraft: Java Edition.'
+
+base {
+    archivesName = property('archives_base_name')
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(property('java_version') as int)
+    }
+    withSourcesJar()
+}
+
+dependencies {
+    // JSON metadata parsing (aqua.mod.json)
+    implementation "com.google.code.gson:gson:${property('gson_version')}"
+
+    // Bytecode transformation
+    implementation "org.ow2.asm:asm:${property('asm_version')}"
+    implementation "org.ow2.asm:asm-commons:${property('asm_version')}"
+    implementation "org.ow2.asm:asm-tree:${property('asm_version')}"
+
+    // Logging
+    implementation "org.slf4j:slf4j-api:${property('slf4j_version')}"
+    runtimeOnly "org.slf4j:slf4j-simple:${property('slf4j_version')}"
+
+    // Testing (JUnit 5)
+    testImplementation platform("org.junit:junit-bom:${property('junit_version')}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = property('java_version') as int
+    if (findProperty('aqualoader.build.strict')?.toString()?.toBoolean()) {
+        options.compilerArgs.addAll(['-Xlint:all', '-Xlint:-processing'])
+    }
+}
+
+tasks.named('jar', Jar) {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+
+    manifest {
+        attributes(
+            'Specification-Title'   : property('project_name'),
+            'Specification-Version' : version,
+            'Implementation-Title'  : property('project_name'),
+            'Implementation-Version': version,
+            'Automatic-Module-Name' : 'com.github.luispolis124.aqualoader',
+            'Minecraft-Version'     : property('minecraft_version')
+        )
+    }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    failOnNoDiscoveredTests = false
+}
+
+// Optional IDE source download helper controlled by gradle.properties
+idea {
+    module {
+        downloadSources = findProperty('aqualoader.ide.downloadSources')?.toString()?.toBoolean() ?: true
+    }
+}
